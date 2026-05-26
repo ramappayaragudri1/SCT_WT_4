@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Pro - Smart To-Do App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TaskMaster Pro</h1>
+            <p class="tagline">Your smart task management solution</p>
+        </header>
+        
+        <div class="app-container">
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="task-title">Task Title *</label>
+                    <input type="text" id="task-title" placeholder="Enter task title">
+                </div>
+                
+                <div class="input-group">
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="task-category">Category</label>
+                    <select id="task-category">
+                        <option value="todo">To Do</option>
+                        <option value="inprogress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="task-date">Due Date</label>
+                    <input type="datetime-local" id="task-date">
+                </div>
+                
+                <div class="input-group">
+                    <label for="task-description">Description</label>
+                    <textarea id="task-description" rows="1" placeholder="Task description"></textarea>
+                </div>
+                
+                <button id="add-btn">Add Task</button>
+            </div>
+            
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="filter-text">Search Tasks</label>
+                    <input type="text" id="filter-text" placeholder="Search by title or description">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-priority">Filter by Priority</label>
+                    <select id="filter-priority">
+                        <option value="all">All Priorities</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-date">Filter by Date</label>
+                    <select id="filter-date">
+                        <option value="all">All Dates</option>
+                        <option value="today">Today</option>
+                        <option value="tomorrow">Tomorrow</option>
+                        <option value="week">This Week</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="tasks-container">
+                <div class="category">
+                    <h2>To Do <span class="count" id="todo-count">0</span></h2>
+                    <div class="task-list" id="todo-list"></div>
+                </div>
+                
+                <div class="category">
+                    <h2>In Progress <span class="count" id="inprogress-count">0</span></h2>
+                    <div class="task-list" id="inprogress-list"></div>
+                </div>
+                
+                <div class="category">
+                    <h2>Completed <span class="count" id="completed-count">0</span></h2>
+                    <div class="task-list" id="completed-list"></div>
+                </div>
+            </div>
+            
+            <button class="reset-btn" id="reset-btn">Reset All Tasks</button>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Task</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="edit-title">Task Title *</label>
+                    <input type="text" id="edit-title" placeholder="Enter task title">
+                </div>
+                
+                <div class="input-group">
+                    <label for="edit-priority">Priority</label>
+                    <select id="edit-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="edit-category">Category</label>
+                    <select id="edit-category">
+                        <option value="todo">To Do</option>
+                        <option value="inprogress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="edit-date">Due Date</label>
+                    <input type="datetime-local" id="edit-date">
+                </div>
+                
+                <div class="input-group">
+                    <label for="edit-description">Description</label>
+                    <textarea id="edit-description" rows="2" placeholder="Task description"></textarea>
+                </div>
+                
+                <button id="save-edit-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

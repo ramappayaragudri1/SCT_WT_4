@@ -1,2 +1,2 @@
-# SCT_WT_4
-4rd Project of Web_Development Internship
+# SCT_WP_4
+4th Project of Web_Development Internship
